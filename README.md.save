@@ -1,0 +1,46 @@
+# 🛡️ HoneySentinel — Intelligent Honeypot System
+
+![Status](https://img.shields.io/badge/Status-Active-00ff9d?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange?style=flat-square)
+
+> A real-time honeypot system that captures, logs and visualizes attack attempts on fake SSH and HTTP services — built to study attacker behavior and TTPs.
+
+![Dashboard Preview](docs/dashboard.png)
+
+---
+
+## 🎯 What It Does
+
+HoneySentinel deploys fake SSH and HTTP servers that look like real infrastructure.
+Every connection attempt is **silently logged** with full metadata and visualized
+on a live dashboard — revealing attacker IPs, credentials used, and targeted paths.
+
+---
+
+## ⚡ Key Features
+
+- **SSH Honeypot** — Captures brute-force attempts (username/password combos)
+- **HTTP Honeypot** — Logs path traversal, SQLi, XSS, webshell attempts
+- **Live Dashboard** — Real-time Flask web UI, auto-refresh every 5 seconds
+- **Attack Analytics** — Top attacker IPs, most targeted paths, service breakdown
+- **JSON Logging** — Structured logs ready for SIEM ingestion (Splunk, ELK)
+
+---
+
+## 🧠 Techniques Detected
+
+| Attack Type | Service | Example |
+|---|---|---|
+| SSH Brute Force | SSH | root:123456, admin:admin |
+| Path Traversal | HTTP | GET /../../../etc/passwd |
+| Webshell Upload | HTTP | GET /shell.php |
+| SQL Injection | HTTP | ?id=1' OR '1'='1 |
+| XSS Attempt | HTTP | ?q=\<script\>alert(1)\</script\> |
+| Admin Panel Scan | HTTP | /phpmyadmin, /wp-admin |
+
+---
+
+## 🛠️ Tech Stack
+
